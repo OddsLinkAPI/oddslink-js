@@ -10,8 +10,6 @@ Typed responses, automatic retries, cursor pagination and a command-line tool. N
 
 ## Install
 
-**Not on npm yet.** Do not install `oddslink` from npm until this note is gone. The command will be:
-
 ```sh
 npm install oddslink
 ```
