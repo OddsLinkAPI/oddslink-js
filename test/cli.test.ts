@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { main } from "../src/cli";
+import { VERSION } from "../src/version";
 import { TEST_KEY, mockFetch } from "./helpers";
 
 let out = "";
@@ -22,6 +23,13 @@ afterEach(() => {
 });
 
 describe("cli", () => {
+  it.each(["--version", "-v"])("%s prints the version", async (flag) => {
+    const write = vi.spyOn(process.stdout, "write").mockReturnValue(true);
+    expect(await main([flag])).toBe(0);
+    expect(write.mock.calls).toEqual([[`${VERSION}\n`]]);
+    write.mockRestore();
+  });
+
   it("--help prints usage without a key or a request", async () => {
     const { fn } = mockFetch();
     expect(await main(["--help"])).toBe(0);

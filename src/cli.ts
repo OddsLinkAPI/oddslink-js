@@ -43,12 +43,12 @@ export async function main(argv: string[]): Promise<number> {
   }
   const { values, positionals } = parsed;
   const [command, sport] = positionals;
-  if (values.help || command === undefined || command === "help") {
-    process.stdout.write(`${HELP}\n`);
-    return 0;
-  }
   if (values.version) {
     process.stdout.write(`${VERSION}\n`);
+    return 0;
+  }
+  if (values.help || command === undefined || command === "help") {
+    process.stdout.write(`${HELP}\n`);
     return 0;
   }
 

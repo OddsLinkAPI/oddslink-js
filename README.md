@@ -223,7 +223,7 @@ Every error is an `OddsLinkError` with `statusCode`, `code`, `message`, `request
 | `InvalidBookmakerError` | 422 | `INVALID_BOOKMAKER` (`validBookmakers`) |
 | `RateLimitError` | 429 | `SPEED_LIMIT` |
 | `AllowanceSpentError` | 429 | `ALLOWANCE_SPENT` |
-| `OddsUnavailableError` | 503 | `ODDS_UNAVAILABLE` |
+| `OddsUnavailableError` | 503 | `ODDS_UNAVAILABLE` and any other 503 |
 | `ServerError` | 5xx | `INTERNAL_ERROR` and others |
 | `ConnectionError` | none | network failure or timeout |
 

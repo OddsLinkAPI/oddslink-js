@@ -15,10 +15,12 @@ checks the tag equals `package.json` `version`, then runs `npm publish --provena
 3. Create an npmjs.com account with 2FA on. Pick ONE way to authenticate the workflow:
    - Trusted publishing (no secret): npm only lets you add a trusted publisher to an existing
      package, so publish 0.1.0 once by hand (`npm login`, `npm run build`, `npm publish --access public`),
+     do not push the v0.1.0 tag (the version already exists),
      then on npmjs.com > oddslink > Settings > Trusted publishing add GitHub Actions with
-     owner `OddsLinkAPI`, repo `oddslink-js`, workflow `publish.yml`. Later tags publish with no token.
-   - Token: create a granular access token with publish rights on `oddslink` and add it as the
-     repo secret `NPM_TOKEN`. Then the first release can go through the workflow too.
+     owner `OddsLinkAPI`, repo `oddslink-js`, workflow `publish.yml`. Tags from v0.1.1 on publish with no token.
+   - Token: create a granular access token with read and write access to all packages (`oddslink`
+     cannot be picked before it exists) and add it as the repo secret `NPM_TOKEN`. The first
+     release can then go through the workflow too. After it, switch to trusted publishing.
 
 ## Each release
 

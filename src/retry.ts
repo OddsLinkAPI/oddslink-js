@@ -11,13 +11,13 @@ const MAX_BACKOFF_MS = 30_000;
 const MAX_RETRY_AFTER_MS = 60_000;
 
 /**
- * Retried: 429 SPEED_LIMIT, 503 ODDS_UNAVAILABLE, 500/502/504 and network errors or timeouts.
- * Never retried: 429 ALLOWANCE_SPENT, any other 429 or 503 code, and every other 4xx (409 included).
+ * Retried: 429 SPEED_LIMIT, every 503, 500/502/504 and network errors or timeouts.
+ * Never retried: 429 ALLOWANCE_SPENT, any other 429 code, and every other 4xx (409 included).
  */
 export function isRetryable(err: OddsLinkError): boolean {
   if (err instanceof ConnectionError) return true;
   if (err instanceof RateLimitError) return err.code === "SPEED_LIMIT";
-  if (err instanceof OddsUnavailableError) return err.code === "ODDS_UNAVAILABLE";
+  if (err instanceof OddsUnavailableError) return true;
   if (err instanceof ServerError) {
     return err.statusCode === 500 || err.statusCode === 502 || err.statusCode === 504;
   }

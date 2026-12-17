@@ -16,11 +16,14 @@ describe("final finishes", () => {
     expect(fn).toHaveBeenCalledTimes(1);
   });
 
-  it("503 with a code other than ODDS_UNAVAILABLE is not retried (1 call)", async () => {
-    const { fn } = mockFetch({ status: 503, body: { error: { code: "INTERNAL_ERROR", message: "x" } } });
-    await expect(settle(client().sports.list())).rejects.toBeInstanceOf(OddsLinkError);
-    expect(fn).toHaveBeenCalledTimes(1);
-  });
+  it.each([{ error: { code: "SNAPSHOT_UNAVAILABLE", message: "x" } }, "<html>"])(
+    "any 503 is temporary: 503 then 200 = 2 calls (%j)",
+    async (body) => {
+      const { fn } = mockFetch({ status: 503, body }, { body: [] });
+      await settle(client().sports.list());
+      expect(fn).toHaveBeenCalledTimes(2);
+    },
+  );
 
   it("a fetch error that echoes the key is redacted and drops its cause", async () => {
     mockFetch(new TypeError(`invalid header value ${TEST_KEY}`), new TypeError(`x ${TEST_KEY}`), new TypeError(`x ${TEST_KEY}`), new TypeError(`x ${TEST_KEY}`));
