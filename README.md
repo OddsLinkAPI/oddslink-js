@@ -154,7 +154,7 @@ for (const event of page.events) {
 Walk every archived fixture with `historical.iterEvents()`:
 
 ```ts
-for await (const event of client.historical.iterEvents("nfl", { commenceTimeFrom: "2026-09-01T00:00:00Z" })) {
+for await (const event of client.historical.iterEvents("nfl", { commenceTimeFrom: "2026-12-11T00:00:00Z" })) {
   console.log(event.id);
 }
 ```
